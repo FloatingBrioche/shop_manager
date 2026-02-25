@@ -1,0 +1,16 @@
+[project]
+name = "shop-manager"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "psycopg>=3.3.3",
+    "python-dotenv>=1.2.1",
+    "rich>=14.3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest-testdox>=3.1.0",
+]
