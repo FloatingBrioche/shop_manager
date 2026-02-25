@@ -37,41 +37,16 @@ I want to be able to create a new order.
 
 ## 2. Table Names and Columns
 
-
-
 | Record                | Properties          |
 | --------------------- | ------------------  |
-| orders                | customer_name, placed_at
+| orders                | customer_id, placed_at
 | items                 | name, unit_price, stock
 | orders_items          | order_id, item_id, quantity, value
+| customers             | first_name, last_name, email
 
 
-## 3. Column Data Types
 
-[Here's a full documentation of PostgreSQL data types](https://www.postgresql.org/docs/current/datatype.html).
-
-
-```
-Table: orders
-id: SERIAL PRIMARY KEY
-customer_name: text
-placed_at: timestamp
-
-Table: items
-id: SERIAL PRIMARY KEY
-name: text
-unit_price: numeric(10, 2)
-stock: int CHECK > -1
-
-Table: orders_items
-order_id: fk refs orders(id)
-item_id: fk refs items(id)
-quantity: int check > 0
-value: numeric(20, 2)
-```
-
-
-## 6. Create Table Queries
+## 3. Create Table Queries
 
 ```sql
 
@@ -102,6 +77,8 @@ CREATE TABLE items (
 CREATE TABLE orders_items (
   order_id int,
   item_id int,
+  quantity int NOT NULL check(quanity > 0)
+  value NUMERIC(20, 2) NOT NULL CHECK(value > 0)
   constraint fk_order foreign key(order_id) references posts(id) on delete cascade,
   constraint fk_item foreign key(tag_id) references tags(id) on delete cascade,
   PRIMARY KEY (order_id, item_id)
