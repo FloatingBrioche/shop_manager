@@ -1,6 +1,33 @@
 from datetime import datetime
 
-class Item:
+# ---------------------- Base Classes
+
+class Model:
+    def __eq__(self, other):
+        return self.__dict__ == other.__dict__
+    
+    def __repr__(self):
+        kv_strs = [f'{k}: {v}' for k, v in self.__dict__.items()]
+        joined_kv_str = ", ".join(kv_strs)
+        return f"{self.__class__.__name__}({joined_kv_str})"
+
+
+class Repository:
+    def __init__(self, db_connection):
+        self._connection = db_connection
+
+
+# ---------------------- Record Models
+
+'''
+CREATE TABLE items (
+    id SERIAL PRIMARY KEY,
+    name text NOT NULL UNIQUE,
+    unit_price numeric(10, 2) NOT NULL CHECK (unit_price > 0),
+    stock int NOT NULL CHECK (stock > -1)
+);
+'''
+class Item(Model):
     def __init__(self, id, name, unit_price, stock):
         self.id = id
         self.name = name
@@ -8,7 +35,15 @@ class Item:
         self.stock = stock
 
 
-class Customer:
+'''
+CREATE TABLE customers (
+    id serial PRIMARY KEY,
+    first_name text NOT NULL,
+    last_name text NOT NULL,
+    email VARCHAR(350) UNIQUE NOT NULL CHECK(email LIKE '%@%')
+);
+'''
+class Customer(Model):
     def __init__(self, id, first_name, last_name, email):
         self.id = id
         self.first_name = first_name
@@ -16,7 +51,16 @@ class Customer:
         self.email = email
 
 
-class Order:
+'''
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    placed_at timestamp NOT NULL,
+    customer_id int,
+    CONSTRAINT fk_cust_id FOREIGN KEY (customer_id) 
+    REFERENCES customers(id) ON DELETE SET NULL
+);
+'''
+class Order(Model):
     def __init__(self, id, customer_id, placed_at):
         self.id = id
         self.customer_id = customer_id
