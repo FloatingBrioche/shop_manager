@@ -5,11 +5,12 @@ import os
 # This class helps us interact with the database.
 # It wraps the underlying psycopg library that we are using.
 
+
 # If the below seems too complex right now, that's OK.
 # That's why we have provided it!
 class DatabaseConnection:
     DATABASE_NAME = "shop_manager"
-    SEED_PATH  = "seed.sql"
+    SEED_PATH = "seed.sql"
 
     def __init__(self):
         self.connection = None
@@ -19,11 +20,13 @@ class DatabaseConnection:
     def connect(self):
         try:
             self.connection = psycopg.connect(
-                f"postgresql://localhost/{self.DATABASE_NAME}",
-                row_factory=dict_row)
+                f"postgresql://localhost/{self.DATABASE_NAME}", row_factory=dict_row
+            )
         except psycopg.OperationalError:
-            raise Exception(f"Couldn't connect to the database {self.DATABASE_NAME}! " \
-                    f"Did you create it using `createdb {self.DATABASE_NAME}`?")
+            raise Exception(
+                f"Couldn't connect to the database {self.DATABASE_NAME}! "
+                f"Did you create it using `createdb {self.DATABASE_NAME}`?"
+            )
 
     # This method seeds the database with the given SQL file.
     # We use it to set up our database ready for our tests or application.
@@ -48,11 +51,13 @@ class DatabaseConnection:
             self.connection.commit()
             return result
 
-    CONNECTION_MESSAGE = '' \
-        'DatabaseConnection.exec_params: Cannot run a SQL query as ' \
-        'the connection to the database was never opened. Did you ' \
-        'make sure to call first the method DatabaseConnection.connect` ' \
-        'in your app.py file (or in your tests)?'
+    CONNECTION_MESSAGE = (
+        ""
+        "DatabaseConnection.exec_params: Cannot run a SQL query as "
+        "the connection to the database was never opened. Did you "
+        "make sure to call first the method DatabaseConnection.connect` "
+        "in your app.py file (or in your tests)?"
+    )
 
     # This private method checks that we're connected to the database.
     def _check_connection(self):

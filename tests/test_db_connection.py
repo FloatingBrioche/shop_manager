@@ -1,4 +1,4 @@
-from pytest import fixture, mark
+from pytest import mark
 
 
 @mark.it("Database connects and seeds without error")

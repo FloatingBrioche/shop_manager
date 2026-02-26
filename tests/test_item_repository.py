@@ -12,7 +12,8 @@ def item_repo(db_connection):
 
 @fixture
 def plunge():
-    return Item(None, 'Plunge', 2.50, 100)
+    return Item(None, "Plunge", 2.50, 100)
+
 
 @fixture
 def new_hammer():
@@ -37,7 +38,6 @@ class TestRetrieveById:
         output = item_repo.retrieve_by_id(1)
         assert isinstance(output, Item)
         assert output.id == 1
-
 
     @mark.it("Returns None if no record matching passed id exists")
     def test_returns_none(self, item_repo):
@@ -66,7 +66,7 @@ class TestUpdate:
         item_repo.update(new_hammer)
         hammer_after = item_repo.retrieve_by_id(1)
         assert hammer_after != hammer_before
-        assert hammer_after.unit_price == Decimal('10.30')
+        assert hammer_after.unit_price == Decimal("10.30")
         assert hammer_after.stock == 450
 
     @mark.it("Raises NoSuchItem exeception if no record of passed id")
@@ -74,6 +74,7 @@ class TestUpdate:
         with raises(NoSuchItem, match="There is no item with an id of 22"):
             new_hammer.id = 22
             item_repo.update(new_hammer)
+
 
 class TestDelete:
     @mark.it("Deletes record matching pass id")
