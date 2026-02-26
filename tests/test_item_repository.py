@@ -31,6 +31,20 @@ class TestRetrieveAll:
         assert len(output) == 7
 
 
+class TestRetrieveById:
+    @mark.it("Returns Item object matching passed id if exists")
+    def test_returns_item(self, item_repo):
+        output = item_repo.retrieve_by_id(1)
+        assert isinstance(output, Item)
+        assert output.id == 1
+
+
+    @mark.it("Returns None if no record matching passed id exists")
+    def test_returns_none(self, item_repo):
+        output = item_repo.retrieve_by_id(22)
+        assert output is None
+
+
 class TestCreate:
     @mark.it("Adds new record to items table")
     def test_create(self, item_repo, plunge):
@@ -60,3 +74,14 @@ class TestUpdate:
         with raises(NoSuchItem, match="There is no item with an id of 22"):
             new_hammer.id = 22
             item_repo.update(new_hammer)
+
+class TestDelete:
+    @mark.it("Deletes record matching pass id")
+    def test_delete(self, item_repo):
+        item_repo.delete(4)
+        assert item_repo.retrieve_by_id(4) is None
+
+    @mark.it("Raises NoSuchItem exeception if no record of passed id")
+    def test_no_record(self, item_repo):
+        with raises(NoSuchItem, match="There is no item with an id of 22"):
+            item_repo.delete(22)

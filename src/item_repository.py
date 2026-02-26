@@ -29,7 +29,8 @@ class ItemRepository(Repository):
         rows = self._connection.execute(
             "SELECT * FROM items WHERE id = %s", [id]
         )
-        return Item(**rows[0])
+        if rows:
+            return Item(**rows[0])
     
 
     def update(self, item: Item):
@@ -44,3 +45,11 @@ class ItemRepository(Repository):
         )
         if not rows:
             raise NoSuchItem(f"There is no item with an id of {item.id}")
+        
+    
+    def delete(self, id):
+        rows = self._connection.execute(
+            'DELETE FROM items WHERE id = %s RETURNING *', [id])
+        
+        if not rows:
+            raise NoSuchItem(f"There is no item with an id of {id}")
