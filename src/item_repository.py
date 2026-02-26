@@ -1,6 +1,9 @@
 from src.models import Repository, Item
 
 
+class NoSuchItem(Exception):
+    pass
+
 
 class ItemRepository(Repository):
     def create(self, item: Item):
@@ -20,3 +23,24 @@ class ItemRepository(Repository):
             "SELECT * FROM items"
         )
         return [Item(**row) for row in rows]
+    
+
+    def retrieve_by_id(self, id):
+        rows = self._connection.execute(
+            "SELECT * FROM items WHERE id = %s", [id]
+        )
+        return Item(**rows[0])
+    
+
+    def update(self, item: Item):
+        rows = self._connection.execute(
+            "UPDATE items " \
+            "SET name = %s, " \
+            "unit_price = %s, " \
+            "stock = %s " \
+            "WHERE id = %s " \
+            "RETURNING *",
+            [item.name, item.unit_price, item.stock, item.id]
+        )
+        if not rows:
+            raise NoSuchItem(f"There is no item with an id of {item.id}")
