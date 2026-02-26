@@ -54,7 +54,7 @@ CREATE TABLE customers (
     id serial PRIMARY KEY
     first_name text NOT NULL,
     last_name text NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL
+    email VARCHAR(350) UNIQUE NOT NULL CHECK(email LIKE '%@%')
 )
 
 CREATE TABLE order (
