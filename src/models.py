@@ -73,3 +73,18 @@ class Order(Model):
         self.customer_id = customer_id
         self.placed_at = datetime.fromisoformat(placed_at)
         # https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat
+
+
+# ----------- Query Models
+
+class BestSeller(Model):
+    def __init__(self, name, units_sold, total_sales):
+        self.name = name
+        self.units_sold = units_sold
+        self.total_sales = total_sales
+
+class CustomerOrder(Model):
+    def __init__(self, id, placed_at, order_value):
+        self.id = id
+        self.placed_at = placed_at
+        self.order_value = order_value
