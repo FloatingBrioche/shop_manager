@@ -15,7 +15,7 @@ class Model:
 
 class Repository:
     def __init__(self, db_connection):
-        self._connection = db_connection
+        self._conn = db_connection
 
 
 # ---------------------- Record Models

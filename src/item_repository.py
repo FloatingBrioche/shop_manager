@@ -7,7 +7,7 @@ class NoSuchItem(Exception):
 
 class ItemRepository(Repository):
     def create(self, item: Item):
-        row = self._connection.execute(
+        row = self._conn.execute(
             "INSERT INTO items "
             "  (name, unit_price, stock) "
             "VALUES "
@@ -18,7 +18,7 @@ class ItemRepository(Repository):
         return row[0]["id"]
 
     def retrieve_all(self):
-        rows = self._connection.execute("SELECT * FROM items")
+        rows = self._conn.execute("SELECT * FROM items")
         return [Item(**row) for row in rows]
 
     def retrieve_by_id(self, id):
@@ -27,7 +27,7 @@ class ItemRepository(Repository):
             return Item(**rows[0])
 
     def update(self, item: Item):
-        rows = self._connection.execute(
+        rows = self._conn.execute(
             "UPDATE items "
             "SET name = %s, "
             "unit_price = %s, "
@@ -40,7 +40,7 @@ class ItemRepository(Repository):
             raise NoSuchItem(f"There is no item with an id of {item.id}")
 
     def delete(self, id):
-        rows = self._connection.execute(
+        rows = self._conn.execute(
             "DELETE FROM items WHERE id = %s RETURNING *", [id]
         )
 
