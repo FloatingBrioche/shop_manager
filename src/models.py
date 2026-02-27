@@ -83,7 +83,7 @@ class BestSeller(Model):
         self.units_sold = units_sold
         self.total_sales = total_sales
 
-class CustomerOrder(Model):
+class OrderSummary(Model):
     def __init__(self, id, placed_at, order_value):
         self.id = id
         self.placed_at = placed_at

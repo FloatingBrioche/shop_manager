@@ -1,4 +1,4 @@
-from src.models import Repository, Item
+from src.models import Repository, Item, BestSeller
 
 
 class NoSuchItem(Exception):
@@ -22,9 +22,19 @@ class ItemRepository(Repository):
         return [Item(**row) for row in rows]
 
     def retrieve_by_id(self, id):
-        rows = self._connection.execute("SELECT * FROM items WHERE id = %s", [id])
+        rows = self._conn.execute("SELECT * FROM items WHERE id = %s", [id])
         if rows:
             return Item(**rows[0])
+
+    def retrieve_best_sellers(self):
+        rows = self._conn.execute(
+            "SELECT name, sum(quantity) as units_sold, sum(value) as total_sales "
+            "FROM items i "
+            "JOIN orders_items oi ON i.id = oi.item_id "
+            "GROUP BY id, name "
+            "ORDER BY units_sold DESC, total_sales DESC"
+        )
+        return [BestSeller(**row) for row in rows]
 
     def update(self, item: Item):
         rows = self._conn.execute(
@@ -40,9 +50,7 @@ class ItemRepository(Repository):
             raise NoSuchItem(f"There is no item with an id of {item.id}")
 
     def delete(self, id):
-        rows = self._conn.execute(
-            "DELETE FROM items WHERE id = %s RETURNING *", [id]
-        )
+        rows = self._conn.execute("DELETE FROM items WHERE id = %s RETURNING *", [id])
 
         if not rows:
             raise NoSuchItem(f"There is no item with an id of {id}")
