@@ -88,3 +88,8 @@ class OrderSummary(Model):
         self.id = id
         self.placed_at = placed_at
         self.order_value = order_value
+
+class TopCustomer(Model):
+    def __init__(self, name, total_spent):
+        self.name = name
+        self.total_spent = total_spent

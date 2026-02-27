@@ -1,4 +1,4 @@
-from src.models import Repository, Customer, OrderSummary
+from src.models import Repository, Customer, OrderSummary, TopCustomer
 
 
 class CustomerRepository(Repository):
@@ -18,3 +18,13 @@ class CustomerRepository(Repository):
             [id]
         )
         return [OrderSummary(**row) for row in rows]
+
+    def retrieve_top_customers(self):
+        rows = self._conn.execute(
+            "SELECT concat(c.first_name,' ',c.last_name) as name, sum(value) as total_spent "
+            "from customers c join orders on orders.customer_id = c.id "
+            "join orders_items oi on orders.id = oi.order_id "
+            "GROUP BY name ORDER BY total_spent DESC"
+        )
+        
+        return [TopCustomer(**row) for row in rows]

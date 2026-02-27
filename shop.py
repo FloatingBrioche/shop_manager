@@ -25,7 +25,7 @@ class ShopManager:
             "3": self._see_best_sellers,
             "4": self._see_customers,
             "5": self._see_customers_orders,
-            "6": "See my top customers",
+            "6": self._see_my_top_customers,
             "7": 'Create a new order',
             "8": "See items sold by month",
             "9": "See takings per month",
@@ -107,7 +107,11 @@ class ShopManager:
             )
         customers_orders = self._repos['customer'].retrieve_customer_orders(id)
         self._print_objects_as_table(customers_orders)
-
+    
+    def _see_my_top_customers(self):
+        top_customers = self._repos['customer'].retrieve_top_customers()
+        self._print_objects_as_table(top_customers)
+        
     def _print_objects_as_table(self, objects: list):
         obj_name = objects[0].__class__.__name__
         cols = list(objects[0].__dict__.keys())
